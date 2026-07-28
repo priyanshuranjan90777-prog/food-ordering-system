@@ -4,6 +4,7 @@ const cors = require("cors");
 require("./config/db");
 
 const menuRoutes = require("./routes/menuRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 const app = express();
 
@@ -36,6 +37,9 @@ app.get("/health", (req, res) => {
 
 // Menu API
 app.use("/menu", menuRoutes);
+
+// Orders API
+app.use("/orders", orderRoutes);
 
 // ================================
 // Start Server

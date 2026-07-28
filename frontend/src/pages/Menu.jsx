@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import FoodCard from "../components/FoodCard";
+import "./Menu.css";
 
-function Menu() {
+function Menu({ addToCart }) {
 
     const [menuItems, setMenuItems] = useState([]);
 
@@ -18,28 +20,29 @@ function Menu() {
     }, []);
 
     return (
-        <div>
 
-            <h2>Menu</h2>
+        <section className="menu-section">
 
-            {menuItems.map((item) => (
+            <h1>Our Menu</h1>
 
-                <div key={item.id}>
+            <div className="menu-grid">
 
-                    <h3>{item.name}</h3>
+                {menuItems.map((item) => (
 
-                    <p>{item.description}</p>
+                    <FoodCard
+                        key={item.id}
+                        item={item}
+                        addToCart={addToCart}
+                    />
 
-                    <h4>₹ {item.price}</h4>
+                ))}
 
-                    <hr />
+            </div>
 
-                </div>
+        </section>
 
-            ))}
-
-        </div>
     );
+
 }
 
 export default Menu;
