@@ -27,25 +27,21 @@ pipeline {
             }
         }
 
-        stage('Configure Kubernetes') {
-            steps {
-                sh '''
-                    mkdir -p /tmp/.kube
+       stage('Configure Kubernetes') {
+    steps {
+        sh '''
+            mkdir -p $HOME/.kube
+            cp /var/jenkins_home/.kube/config $HOME/.kube/config
 
-                    cp /var/jenkins_home/.kube/config /tmp/.kube/config
+            sed -i 's#C:\\\\Users\\\\priya\\\\.minikube#/var/jenkins_home/.minikube#g' $HOME/.kube/config
+            sed -i 's#\\\\#/#g' $HOME/.kube/config
+            sed -i 's#https://127.0.0.1:[0-9]*#https://192.168.49.2:8443#g' $HOME/.kube/config
 
-                    sed -i 's#C:\\\\Users\\\\priya\\\\.minikube#/var/jenkins_home/.minikube#g' /tmp/.kube/config
-                    sed -i 's#\\\\#/#g' /tmp/.kube/config
-                    sed -i 's#https://127.0.0.1:[0-9]*#https://192.168.49.2:8443#g' /tmp/.kube/config
-
-                    export KUBECONFIG=/tmp/.kube/config
-
-                    echo "Checking Kubernetes connectivity..."
-                    kubectl get nodes
-                '''
-            }
-        }
-
+            export KUBECONFIG=$HOME/.kube/config
+            kubectl get nodes
+        '''
+    }
+}
         stage('Deploy to Kubernetes') {
             steps {
                 sh '''
